@@ -63,12 +63,12 @@
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#download">Download v0.1.0-beta.1</a>
+          <a class="btn btn-primary" href="https://github.com/ROYRAW/milkycat/releases/download/v0.1.0-beta.1/MilkyCat-0.1.0-beta.1-macos-arm64.dmg">Download v0.1.0-beta.1</a>
           <a class="btn btn-secondary" href="https://github.com/ROYRAW/milkycat">View on GitHub</a>
         </div>
 
         <p class="hero-note">
-          The public release is not yet available. See <a href="#download">Download</a> for status.
+          First public beta — macOS 11.0 or newer on Apple Silicon.
         </p>
       </div>
     </section>
@@ -171,25 +171,30 @@
       <div class="container narrow">
         <div class="section-head">
           <h2 id="download-heading">Download</h2>
-          <p>MilkyCat v0.1.0-beta.1 is prepared, but not yet published.</p>
+          <p>MilkyCat v0.1.0-beta.1 is available for macOS on Apple Silicon.</p>
         </div>
 
         <p class="download-cta">
-          <a class="btn btn-primary btn-lg" href="https://github.com/ROYRAW/milkycat/releases/tag/v0.1.0-beta.1">
+          <a class="btn btn-primary btn-lg" href="https://github.com/ROYRAW/milkycat/releases/download/v0.1.0-beta.1/MilkyCat-0.1.0-beta.1-macos-arm64.dmg">
             Download v0.1.0-beta.1
           </a>
         </p>
 
         <p>
-          When the first public beta is available, it will be distributed as:
+          Download the ARM64 disk image:
         </p>
 
         <pre class="code-block"><code>MilkyCat-0.1.0-beta.1-macos-arm64.dmg</code></pre>
 
+        <p>
+          Verify the download with the
+          <a href="https://github.com/ROYRAW/milkycat/releases/download/v0.1.0-beta.1/MilkyCat-0.1.0-beta.1-macos-arm64.dmg.sha256">SHA256 checksum file</a>.
+        </p>
+
         <p class="status-note">
           <span class="status-dot" aria-hidden="true"></span>
-          Release asset not yet available. The app is ad-hoc signed and not
-          notarized; macOS may ask for confirmation before opening it.
+          The app is ad-hoc signed and not notarized; macOS may ask for
+          confirmation before opening it.
         </p>
 
         <p>
@@ -198,12 +203,13 @@
           requests it.
         </p>
 
-        <h3>Homebrew</h3>
-        <p>A dedicated Homebrew tap is planned. Once the release is available:</p>
+        <h3>Homebrew (coming soon)</h3>
+        <p>A dedicated Homebrew tap is not published yet. Until it is available, use the DMG above.</p>
         <pre class="code-block"><code>brew tap ROYRAW/homebrew-tap
 brew install --cask milkycat</code></pre>
 
         <h3>Update</h3>
+        <p>Once the tap is published:</p>
         <pre class="code-block"><code>brew update
 brew upgrade --cask milkycat</code></pre>
       </div>
@@ -241,8 +247,7 @@ brew upgrade --cask milkycat</code></pre>
           <h2 id="beta-heading">Beta status</h2>
         </div>
         <p>
-          MilkyCat is in its first public beta preparation cycle. The planned
-          release is <strong>v0.1.0-beta.1</strong>.
+          First public beta released: <strong>v0.1.0-beta.1</strong>.
         </p>
         <ul class="plain-list">
           <li>Automated checks and manual QA tests have passed for the core editing, playback and rendering workflows.</li>
@@ -276,7 +281,7 @@ brew upgrade --cask milkycat</code></pre>
           </details>
           <details>
             <summary>Can I install it with Homebrew?</summary>
-            <p>A dedicated tap is planned at <code>ROYRAW/homebrew-tap</code>. The commands will work once the public release is available.</p>
+            <p>Not yet. A dedicated tap at <code>ROYRAW/homebrew-tap</code> is coming soon. For now, download the DMG.</p>
           </details>
           <details>
             <summary>Does it include demo songs?</summary>
@@ -292,7 +297,7 @@ brew upgrade --cask milkycat</code></pre>
           </details>
           <details>
             <summary>Does uninstalling remove my settings?</summary>
-            <p>No. The Homebrew cask removes the application only. Personal settings, autosaves and music projects are not removed automatically.</p>
+            <p>No. Removing <code>MilkyCat.app</code> removes the application only. Personal settings, autosaves and music projects are not removed automatically.</p>
           </details>
           <details>
             <summary>Is MilkyCat a replacement for MilkyTracker?</summary>
