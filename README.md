@@ -50,29 +50,26 @@ and remains compatible with its module formats and tracker workflow.
 
 ## Download
 
-MilkyCat **v0.1.0-beta.1** is prepared, but the first public release has not
-been published yet. The planned release asset is:
+The first public beta, **MilkyCat v0.1.0-beta.1**, is available now.
 
-```text
-MilkyCat-0.1.0-beta.1-macos-arm64.dmg
-```
+- [Download MilkyCat for Apple Silicon (DMG)](https://github.com/ROYRAW/milkycat/releases/download/v0.1.0-beta.1/MilkyCat-0.1.0-beta.1-macos-arm64.dmg)
+- [SHA256 checksum file](https://github.com/ROYRAW/milkycat/releases/download/v0.1.0-beta.1/MilkyCat-0.1.0-beta.1-macos-arm64.dmg.sha256)
+- [Release notes and all downloads](https://github.com/ROYRAW/milkycat/releases/tag/v0.1.0-beta.1)
 
-When published, it will be available from the
-[MilkyCat GitHub releases page](https://github.com/ROYRAW/milkycat/releases/tag/v0.1.0-beta.1).
+**Requirements:** Apple Silicon (arm64). The deployment target is macOS 11.0
+or newer; this beta was built and tested on macOS 27.3. Compatibility with
+older macOS versions has not been verified.
 
 The app is **ad-hoc signed and not notarized**. macOS may therefore ask for
 confirmation before opening it. Do not disable Gatekeeper globally; use the
 normal macOS confirmation flow.
 
-> **Source availability:** the planned public repository is
-> [ROYRAW/milkycat](https://github.com/ROYRAW/milkycat). Until its first public
-> release, the links above are placeholders and downloads are not available.
+The public source repository is [ROYRAW/milkycat](https://github.com/ROYRAW/milkycat).
 
 ## Homebrew
 
 A dedicated Homebrew tap is planned at
-[ROYRAW/homebrew-tap](https://github.com/ROYRAW/homebrew-tap). Once the public
-release is available:
+[ROYRAW/homebrew-tap](https://github.com/ROYRAW/homebrew-tap). The tap is not available yet. Once the tap is published, install with:
 
 ```sh
 brew tap ROYRAW/homebrew-tap
