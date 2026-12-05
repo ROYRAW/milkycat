@@ -24,7 +24,7 @@ and remains compatible with its module formats and tracker workflow.
 ## A closer look
 
 <p align="center">
-  <img src="docs/screenshots/main.png" alt="MilkyCat pattern editor, instrument list and sample preview" width="100%">
+  <img src="website/assets/screenshots/pattern-editor.png" alt="MilkyCat pattern editor with a filled pattern and tracker workspace" width="100%">
 </p>
 
 ## Features
