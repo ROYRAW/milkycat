@@ -68,8 +68,7 @@ The public source repository is [ROYRAW/milkycat](https://github.com/ROYRAW/milk
 
 ## Homebrew
 
-A dedicated Homebrew tap is planned at
-[ROYRAW/homebrew-tap](https://github.com/ROYRAW/homebrew-tap). The tap is not available yet. Once the tap is published, install with:
+The [official Homebrew tap](https://github.com/ROYRAW/homebrew-tap) is published and has been installation-tested. Install with:
 
 ```sh
 brew tap ROYRAW/homebrew-tap
