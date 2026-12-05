@@ -1,0 +1,17 @@
+# The build output folders
+build/
+build-debug/
+
+# Editor config files
+.vscode/
+.vs/
+
+# Audio files
+*.wav
+*.wav.asd
+
+# macOS metadata
+.DS_Store
+
+# Release artifacts
+/dist/

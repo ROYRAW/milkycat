@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://royraw.github.io/milkycat/sitemap.xml

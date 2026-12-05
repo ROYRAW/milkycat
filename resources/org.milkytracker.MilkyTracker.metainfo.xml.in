@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.milkycat.MilkyCat</id>
+  <launchable type="desktop-id">milkycat.desktop</launchable>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0+ AND BSD-3-Clause</project_license>
+  <provides>
+    <binary>milkycat</binary>
+    <mediatype>audio/x-mod</mediatype>
+    <mediatype>audio/x-xm</mediatype>
+  </provides>
+  <name>MilkyCat</name>
+  <developer_name>MilkyCat contributors</developer_name>
+  <summary>A modernized FastTracker II compatible music tracker</summary>
+  <keywords>
+    <keyword translate="no">MilkyCat</keyword>
+    <keyword translate="no">FastTracker II</keyword>
+    <keyword translate="no">ProTracker</keyword>
+    <keyword>music tracker</keyword>
+    <keyword>mod player</keyword>
+  </keywords>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+    <category>AudioVideoEditing</category>
+    <category>Sequencer</category>
+  </categories>
+  <description>
+    <p>
+      MilkyCat is a modernized, open-source music tracker based on MilkyTracker.
+      It combines the classic FastTracker II workflow with a modern interface while
+      preserving the original tracking experience and module-format compatibility.
+    </p>
+  </description>
+  <url type="homepage">https://github.com/ROYRAW/milkycat</url>
+  <url type="bugtracker">https://github.com/ROYRAW/milkycat/issues</url>
+  <url type="vcs-browser">https://github.com/ROYRAW/milkycat</url>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="@MILKYCAT_VERSION_STRING@" date="@METAINFO_DATE@" />
+  </releases>
+</component>

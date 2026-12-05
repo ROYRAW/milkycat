@@ -1,0 +1,12 @@
+[Desktop Entry]
+Encoding=UTF-8
+Type=Application
+Name=MilkyTracker
+Comment=Fast Tracker II inspired music tracker
+Comment[fr]=Tracker musical inspiré par Fast Tracker II
+Exec=milkytracker %f
+Icon=milkytracker
+Terminal=false
+StartupNotify=false
+MimeType=audio/x-mod;audio/x-xm;
+Categories=AudioVideo;Audio;AudioVideoEditing;Sequencer;

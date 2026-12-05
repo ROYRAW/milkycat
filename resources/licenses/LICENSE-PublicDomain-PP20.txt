@@ -1,0 +1,8 @@
+PP20 / PowerPacker depacker notice
+==================================
+
+The PowerPacker depacking code in src/compression/PP20.* is derived from
+ppcrack by Stuart Caie, which is stated in the source header as being in the
+public domain. No copyright license restriction is asserted here.
+
+The code is provided "as is", without warranty of any kind.
