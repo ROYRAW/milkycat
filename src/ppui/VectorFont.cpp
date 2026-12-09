@@ -37,6 +37,10 @@
 
 #ifdef __APPLE__
 #include <mach-o/dyld.h>
+#elif defined(_WIN32)
+#include <cstdio>
+#include <memory>
+#include <windows.h>
 #endif
 
 namespace
@@ -99,6 +103,50 @@ namespace
 		return {};
 	}
 
+#ifdef _WIN32
+	std::wstring executableFontDirectory()
+	{
+		std::wstring executable(MAX_PATH, L'\0');
+		for (;;)
+		{
+			const DWORD size = static_cast<DWORD>(executable.size());
+			const DWORD length = GetModuleFileNameW(nullptr, &executable[0], size);
+			if (length == 0)
+				return {};
+			if (length < size)
+			{
+				const auto slash = executable.find_last_of(L'\\', length - 1);
+				if (slash != std::wstring::npos)
+					return executable.substr(0, slash + 1) + L"resources\\fonts\\";
+				return {};
+			}
+			executable.resize(executable.size() * 2);
+		}
+	}
+
+	bool loadWindowsFont(FT_Library library, const std::wstring& directory,
+						 const char* name, FT_Face& face, std::vector<FT_Byte>& bytes)
+	{
+		const std::wstring path = directory + std::wstring(name, name + std::char_traits<char>::length(name));
+		std::unique_ptr<std::FILE, decltype(&std::fclose)> file(_wfopen(path.c_str(), L"rb"), std::fclose);
+		if (!file || std::fseek(file.get(), 0, SEEK_END) != 0)
+			return false;
+
+		const long length = std::ftell(file.get());
+		if (length <= 0 || std::fseek(file.get(), 0, SEEK_SET) != 0)
+			return false;
+
+		const auto size = static_cast<std::size_t>(length);
+		bytes.resize(size);
+		if (std::fread(bytes.data(), 1, size, file.get()) == size &&
+			FT_New_Memory_Face(library, bytes.data(), length, 0, &face) == 0)
+			return true;
+
+		bytes.clear();
+		return false;
+	}
+#endif
+
 	void drawBitmapGlyph(PPGraphicsAbstract& g, const PPFont& font, pp_uint8 chr,
 						 pp_int32 x, pp_int32 y, pp_int32 scale)
 	{
@@ -133,6 +181,9 @@ struct PPVectorFontManager::Impl
 	std::map<std::pair<FontRole, pp_uint32>, PPUIText::Glyphs> uiLayouts;
 	FT_Library library = NULL;
 	FT_Face faces[static_cast<pp_uint8>(FontRole::Count)] = {};
+#ifdef _WIN32
+	std::array<std::vector<FT_Byte>, static_cast<pp_uint8>(FontRole::Count)> fontBytes;
+#endif
 	std::unordered_map<GlyphKey, CachedGlyph, GlyphKeyHash> cache;
 };
 
@@ -168,9 +219,20 @@ bool PPVectorFontManager::initialize()
 
 	const std::string bundle = bundleFontDirectory();
 	const std::string directories[] = { bundle, "resources/fonts/", "../resources/fonts/" };
+#ifdef _WIN32
+	const auto executableDirectory = executableFontDirectory();
+#endif
 	for (pp_uint8 i = 0; i < static_cast<pp_uint8>(FontRole::Count); ++i)
 	{
 		const char* name = getFontFileName(static_cast<FontRole>(i));
+#ifdef _WIN32
+		if (!executableDirectory.empty() &&
+			loadWindowsFont(impl->library, executableDirectory, name, impl->faces[i], impl->fontBytes[i]))
+		{
+			initialized = true;
+			continue;
+		}
+#endif
 		for (const auto& directory : directories)
 		{
 			if (!directory.empty() &&
@@ -201,6 +263,9 @@ void PPVectorFontManager::shutdown()
 			FT_Done_Face(impl->faces[i]);
 			impl->faces[i] = NULL;
 		}
+#ifdef _WIN32
+		impl->fontBytes[i].clear();
+#endif
 	}
 
 	if (impl->library != NULL)

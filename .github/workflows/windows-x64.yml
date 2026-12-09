@@ -1,0 +1,44 @@
+name: Windows x64 build
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install static FreeType
+        run: '& "$env:VCPKG_INSTALLATION_ROOT/vcpkg.exe" install "freetype[core]:x64-windows-static"'
+
+      - name: Configure Visual Studio x64
+        run: >-
+          cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+          "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake"
+          -DVCPKG_TARGET_TRIPLET=x64-windows-static
+
+      - name: Build Release
+        run: cmake --build build --config Release --parallel
+
+      - name: Package Windows build
+        run: >-
+          cpack --config build/CPackConfig.cmake -C Release -G ZIP
+          -B build/packages -D CPACK_PACKAGE_FILE_NAME=MilkyCat-windows-x64
+
+      - name: Test packaged GUI and audio rendering
+        run: python scripts/test-windows-package.py build/packages/MilkyCat-windows-x64.zip
+
+      - name: Upload Windows ZIP
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: MilkyCat-windows-x64
+          path: build/packages/MilkyCat-windows-x64.zip
+          if-no-files-found: error
