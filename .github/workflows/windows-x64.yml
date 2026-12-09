@@ -12,7 +12,7 @@ jobs:
     runs-on: windows-2022
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
@@ -28,16 +28,16 @@ jobs:
       - name: Build Release
         run: cmake --build build --config Release --parallel
 
-      - name: Check CLI startup
-        run: ./build/src/tools/milkycli/Release/milkycli.exe --version
-
       - name: Package Windows build
         run: >-
           cpack --config build/CPackConfig.cmake -C Release -G ZIP
           -B build/packages -D CPACK_PACKAGE_FILE_NAME=MilkyCat-windows-x64
 
+      - name: Test packaged GUI and audio rendering
+        run: python scripts/test-windows-package.py build/packages/MilkyCat-windows-x64.zip
+
       - name: Upload Windows ZIP
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: MilkyCat-windows-x64
           path: build/packages/MilkyCat-windows-x64.zip

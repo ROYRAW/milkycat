@@ -33,6 +33,7 @@
  */
 #include "AudioDriver_MMSYSTEM.h"
 #include "MasterMixer.h"
+#include <cstddef>
 
 DWORD WINAPI AudioDriver_MMSYSTEM::ThreadProc(_In_ LPVOID lpParameter)
 {
@@ -105,11 +106,11 @@ mp_sint32 AudioDriver_MMSYSTEM::initDevice(mp_sint32 bufferSizeInWords, mp_uint3
 	bool modeFound = false;
 	DWORD dwFormat = 0;
 	
-	for (mp_uint32 i = 0; i < sizeof(supportedFormats)>>1; i++)
+	for (std::size_t i = 0; i < sizeof(supportedFormats) / sizeof(supportedFormats[0]); i += 2)
 	{
-		if (supportedFormats[i*2+1] == mixFrequency)
+		if (supportedFormats[i + 1] == mixFrequency)
 		{
-			dwFormat = supportedFormats[i*2];
+			dwFormat = supportedFormats[i];
 			modeFound = TRUE;
 			break;
 		}
@@ -129,39 +130,26 @@ mp_sint32 AudioDriver_MMSYSTEM::initDevice(mp_sint32 bufferSizeInWords, mp_uint3
 	format.nBlockAlign = (format.nChannels*format.wBitsPerSample)/8;
 	format.cbSize=0;
 
-	// Find a usable waveOut device and open it
-	for (UINT devid = 0; devid < ::waveOutGetNumDevs(); devid++)
-	{
-
-		if (devid == ::waveOutGetNumDevs())
-			return MP_DEVICE_ERROR;
-
-		if (::waveOutOpen(&hwo,
-						  WAVE_MAPPER,
-						  &format,
-						  0,
-						  0,
-						  CALLBACK_NULL) == MMSYSERR_NOERROR)
-		{
-			// Usable device found, stop searching
-			break;
-		}
-	
-	}
+	// Let WaveOut choose a device that supports the requested format.
+	if (::waveOutOpen(&hwo, WAVE_MAPPER, &format, 0, 0, CALLBACK_NULL) != MMSYSERR_NOERROR)
+		return MP_DEVICE_ERROR;
 
 	UINT waveOutID;
 	if (::waveOutGetID(hwo,(LPUINT)&waveOutID) != MMSYSERR_NOERROR)
+	{
+		::waveOutClose(hwo);
 		return MP_DEVICE_ERROR;
+	}
 
 	MMRESULT r = ::waveOutGetDevCaps((UINT)waveOutID,
 									 &waveoutcaps,
 									 sizeof(waveoutcaps));
 
-	if (r != MMSYSERR_NOERROR) 
+	if (r != MMSYSERR_NOERROR || !(waveoutcaps.dwFormats & dwFormat))
+	{
+		::waveOutClose(hwo);
 		return MP_DEVICE_ERROR;
-
-	if (!(waveoutcaps.dwFormats & dwFormat))
-		return MP_DEVICE_ERROR;
+	}
 
 	::waveOutReset(hwo);
 

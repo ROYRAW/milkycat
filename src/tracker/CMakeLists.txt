@@ -288,6 +288,16 @@ else()
 endif()
 
 # Add platform-specific sources and include paths
+if(APPLE OR WIN32)
+    set(FONT_DIR "${PROJECT_SOURCE_DIR}/resources/fonts")
+    set(BUNDLED_FONTS
+        "${FONT_DIR}/JetBrainsMono-Regular.ttf"
+        "${FONT_DIR}/Geist-Regular.ttf"
+        "${FONT_DIR}/Geist-Medium.ttf"
+        "${FONT_DIR}/Geist-SemiBold.ttf"
+    )
+endif()
+
 if(APPLE)
     # If generating for Xcode, pass in the Interface Builder source as a
     # resource and Xcode will take care of compiling it properly
@@ -312,13 +322,6 @@ if(APPLE)
         ${ICONS} PROPERTIES MACOSX_PACKAGE_LOCATION Resources
     )
 
-    set(FONT_DIR "${PROJECT_SOURCE_DIR}/resources/fonts")
-    set(BUNDLED_FONTS
-        "${FONT_DIR}/JetBrainsMono-Regular.ttf"
-        "${FONT_DIR}/Geist-Regular.ttf"
-        "${FONT_DIR}/Geist-Medium.ttf"
-        "${FONT_DIR}/Geist-SemiBold.ttf"
-    )
     set_source_files_properties(
         ${BUNDLED_FONTS} PROPERTIES MACOSX_PACKAGE_LOCATION Resources/fonts
     )
@@ -363,6 +366,8 @@ if(APPLE)
         ${CMAKE_CURRENT_SOURCE_DIR}/cocoa
     )
 elseif(WIN32)
+    install(FILES ${BUNDLED_FONTS} DESTINATION resources/fonts)
+
     target_sources(tracker PRIVATE
         # Sources
         win32/PreferencesDialog.cpp
