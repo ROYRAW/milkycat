@@ -61,8 +61,7 @@ def check_gui(tracker, module, env):
             # WM_GETTEXT retrieves the child control text across processes.
             user32.SendMessageTimeoutW(child, 0x000D, len(message), ctypes.addressof(message), 2, 500, None)
             if message.value == "Sound driver initialization failed. Try different settings or driver.":
-                print("The runner could not initialize audio output. Continuing with the GUI check.")
-                user32.PostMessageW(window, 0x0111, 1, 0)  # WM_COMMAND, IDOK
+                audio_dialogs.add(window)
                 return False
             return True
 
@@ -70,6 +69,7 @@ def check_gui(tracker, module, env):
 
     process = subprocess.Popen([tracker, module], cwd=module.parent, env=env)
     observed_titles = set()
+    audio_dialogs = set()
     try:
         deadline = time.monotonic() + 30
         while process.poll() is None and time.monotonic() < deadline:
@@ -91,8 +91,17 @@ def check_gui(tracker, module, env):
                 return True
 
             user32.EnumWindows(find_tracker, 0)
+            for dialog in audio_dialogs:
+                # Close the identified, OK-only native dialog like a user clicking its X.
+                if user32.IsWindowVisible(dialog):
+                    if not user32.PostMessageW(dialog, 0x0010, 0, 0):  # WM_CLOSE
+                        raise ctypes.WinError(ctypes.get_last_error())
+            if audio_dialogs:
+                print("The runner could not initialize audio output. Continuing with the GUI check.", flush=True)
+                audio_dialogs.clear()
             if ready:
-                user32.PostMessageW(ready[0], 0x0010, 0, 0)  # WM_CLOSE
+                if not user32.PostMessageW(ready[0], 0x0010, 0, 0):  # WM_CLOSE
+                    raise ctypes.WinError(ctypes.get_last_error())
                 if process.wait(timeout=10) != 0:
                     raise RuntimeError(f"MilkyCat exited with code {process.returncode}")
                 print(f"Tracker opened {module.name} and shut down cleanly")
