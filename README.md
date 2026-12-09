@@ -13,8 +13,8 @@
   <a href="COPYING"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-A6E3A1?style=flat-square" alt="GPL-3.0-or-later"></a>
 </p>
 
-MilkyCat is a modernized, open-source music tracker for macOS on Apple
-Silicon. It keeps the speed and directness of the classic FastTracker II
+MilkyCat is a modernized, open-source music tracker for macOS on Apple Silicon
+and Windows x64. It keeps the speed and directness of the classic FastTracker II
 workflow while bringing the interface, typography and editing experience into
 the present.
 
@@ -50,11 +50,13 @@ and remains compatible with its module formats and tracker workflow.
 
 ## Download
 
-The first public beta, **MilkyCat v0.1.0-beta.1**, is available now.
+**MilkyCat v0.1.0-beta.1** is available for macOS on Apple Silicon and Windows x64.
+
+### macOS (Apple Silicon)
 
 - [Download MilkyCat for Apple Silicon (DMG)](https://github.com/ROYRAW/milkycat/releases/download/v0.1.0-beta.1/MilkyCat-0.1.0-beta.1-macos-arm64.dmg)
 - [SHA256 checksum file](https://github.com/ROYRAW/milkycat/releases/download/v0.1.0-beta.1/MilkyCat-0.1.0-beta.1-macos-arm64.dmg.sha256)
-- [Release notes and all downloads](https://github.com/ROYRAW/milkycat/releases/tag/v0.1.0-beta.1)
+- [macOS release notes](https://github.com/ROYRAW/milkycat/releases/tag/v0.1.0-beta.1)
 
 **Requirements:** Apple Silicon (arm64). The deployment target is macOS 11.0
 or newer; this beta was built and tested on macOS 27.3. Compatibility with
@@ -63,6 +65,15 @@ older macOS versions has not been verified.
 The app is **ad-hoc signed and not notarized**. macOS may therefore ask for
 confirmation before opening it. Do not disable Gatekeeper globally; use the
 normal macOS confirmation flow.
+
+### Windows x64
+
+- [Download MilkyCat for Windows x64 (ZIP)](https://github.com/ROYRAW/milkycat/releases/download/v0.1.0-beta.1-windows-x64/MilkyCat-0.1.0-beta.1-windows-x64.zip)
+- [SHA256 checksum file](https://github.com/ROYRAW/milkycat/releases/download/v0.1.0-beta.1-windows-x64/MilkyCat-0.1.0-beta.1-windows-x64.zip.sha256)
+- [Windows release notes](https://github.com/ROYRAW/milkycat/releases/tag/v0.1.0-beta.1-windows-x64)
+
+Extract the entire ZIP and run `MilkyCat.exe`. The portable build requires
+64-bit Windows on an x64 PC.
 
 The public source repository is [ROYRAW/milkycat](https://github.com/ROYRAW/milkycat).
 
@@ -86,6 +97,8 @@ Uninstalling removes the application only; personal settings, autosaves and
 music projects are not removed automatically.
 
 ## System requirements
+
+### macOS
 
 - macOS on **Apple Silicon (arm64)**. Intel Macs are not supported by this release.
 - **Deployment target: macOS 11.0 (Big Sur) or newer.** The build is configured
@@ -128,22 +141,9 @@ in [docs/PUBLIC_SOURCE_EXPORT.md](docs/PUBLIC_SOURCE_EXPORT.md).
 Release packages intentionally do not contain the upstream MilkyTracker demo
 songs. Load your own `.xm` or `.mod` files from the application.
 
-## Beta status
-
-MilkyCat is in its first public beta preparation cycle. The planned release is
-**v0.1.0-beta.1**. The application is ad-hoc signed, not notarized, and not
-distributed through the Mac App Store.
-
-The project is being prepared as a clean public source release. Until the
-public repository and GitHub release are available, no download is assumed to
-exist.
-
 ## Roadmap
 
 See [ROADMAP.md](ROADMAP.md) for the detailed project history and open work.
-The next steps are the public beta release, the Homebrew tap and continued
-polish of the tracker workflow. No release date or performance guarantee is
-implied.
 
 ## Credits
 

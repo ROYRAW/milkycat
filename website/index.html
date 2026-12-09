@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MilkyCat — Classic tracking. Modern feeling.</title>
-  <meta name="description" content="MilkyCat is a modernized, open-source music tracker for macOS on Apple Silicon. It keeps the FastTracker II workflow and brings a clean, modern interface to tracking.">
+  <meta name="description" content="MilkyCat is a modernized, open-source music tracker for Apple Silicon Macs and Windows x64. It keeps the FastTracker II workflow and brings a clean, modern interface to tracking.">
   <link rel="canonical" href="https://royraw.github.io/milkycat/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MilkyCat">
   <meta property="og:title" content="MilkyCat — Classic tracking. Modern feeling.">
-  <meta property="og:description" content="A modernized, open-source music tracker for macOS on Apple Silicon.">
+  <meta property="og:description" content="A modernized, open-source music tracker for Apple Silicon Macs and Windows x64.">
   <meta property="og:url" content="https://royraw.github.io/milkycat/">
   <meta property="og:image" content="https://royraw.github.io/milkycat/assets/screenshots/pattern-editor.png">
   <meta property="og:image:alt" content="MilkyCat pattern editor with a filled pattern">
@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="1905">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="MilkyCat — Classic tracking. Modern feeling.">
-  <meta name="twitter:description" content="A modernized, open-source music tracker for macOS on Apple Silicon.">
+  <meta name="twitter:description" content="A modernized, open-source music tracker for Apple Silicon Macs and Windows x64.">
   <meta name="twitter:image" content="https://royraw.github.io/milkycat/assets/screenshots/pattern-editor.png">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#11111b">
@@ -56,19 +56,20 @@
         <p class="hero-kicker">MilkyCat</p>
         <h1 class="hero-title">Classic tracking.<br>Modern feeling.</h1>
         <p class="hero-lede">
-          MilkyCat is a modernized, open-source music tracker for macOS on
-          Apple Silicon. It keeps the speed and directness of the classic
-          FastTracker II workflow while bringing the interface, typography and
-          editing experience into the present.
+          MilkyCat is a modernized, open-source music tracker for Apple
+          Silicon Macs and Windows x64. It keeps the speed and directness of the
+          classic FastTracker II workflow while bringing the interface,
+          typography and editing experience into the present.
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/ROYRAW/milkycat/releases/download/v0.1.0-beta.1/MilkyCat-0.1.0-beta.1-macos-arm64.dmg">Download v0.1.0-beta.1</a>
+          <a class="btn btn-primary" href="https://github.com/ROYRAW/milkycat/releases/download/v0.1.0-beta.1/MilkyCat-0.1.0-beta.1-macos-arm64.dmg">Download for macOS</a>
+          <a class="btn btn-primary" href="https://github.com/ROYRAW/milkycat/releases/download/v0.1.0-beta.1-windows-x64/MilkyCat-0.1.0-beta.1-windows-x64.zip">Download for Windows x64</a>
           <a class="btn btn-secondary" href="https://github.com/ROYRAW/milkycat">View on GitHub</a>
         </div>
 
         <p class="hero-note">
-          First public beta — macOS 11.0 or newer on Apple Silicon.
+          Version 0.1.0-beta.1
         </p>
       </div>
     </section>
@@ -171,12 +172,13 @@
       <div class="container narrow">
         <div class="section-head">
           <h2 id="download-heading">Download</h2>
-          <p>MilkyCat v0.1.0-beta.1 is available for macOS on Apple Silicon.</p>
+          <p>MilkyCat v0.1.0-beta.1 is available for macOS on Apple Silicon and Windows x64.</p>
         </div>
 
+        <h3>macOS (Apple Silicon)</h3>
         <p class="download-cta">
           <a class="btn btn-primary btn-lg" href="https://github.com/ROYRAW/milkycat/releases/download/v0.1.0-beta.1/MilkyCat-0.1.0-beta.1-macos-arm64.dmg">
-            Download v0.1.0-beta.1
+            Download macOS DMG
           </a>
         </p>
 
@@ -203,7 +205,19 @@
           requests it.
         </p>
 
-        <h3>Homebrew</h3>
+        <h3>Windows x64</h3>
+        <p class="download-cta">
+          <a class="btn btn-primary btn-lg" href="https://github.com/ROYRAW/milkycat/releases/download/v0.1.0-beta.1-windows-x64/MilkyCat-0.1.0-beta.1-windows-x64.zip">
+            Download Windows x64 ZIP
+          </a>
+        </p>
+        <p>Extract the entire ZIP and open <code>MilkyCat.exe</code>.</p>
+        <p>
+          <a href="https://github.com/ROYRAW/milkycat/releases/download/v0.1.0-beta.1-windows-x64/MilkyCat-0.1.0-beta.1-windows-x64.zip.sha256">Windows SHA256 checksum</a>
+          · <a href="https://github.com/ROYRAW/milkycat/releases/tag/v0.1.0-beta.1-windows-x64">Windows release notes</a>
+        </p>
+
+        <h3>Homebrew (macOS)</h3>
         <p>Install MilkyCat using the <a href="https://github.com/ROYRAW/homebrew-tap">official Homebrew tap</a>:</p>
         <pre class="code-block"><code>brew tap ROYRAW/homebrew-tap
 brew install --cask milkycat</code></pre>
@@ -222,19 +236,19 @@ brew upgrade --cask milkycat</code></pre>
         </div>
         <dl class="requirements">
           <div>
-            <dt>Architecture</dt>
-            <dd>Apple Silicon (arm64). Intel Macs are not supported by this release.</dd>
+            <dt>Windows</dt>
+            <dd>64-bit Windows on an x64 PC.</dd>
           </div>
           <div>
-            <dt>Operating system</dt>
-            <dd>macOS 11.0 (Big Sur) or newer, as the declared deployment target. This release was built and tested on macOS 27.3; older versions down to 11.0 are not verified for this release.</dd>
+            <dt>macOS</dt>
+            <dd>Apple Silicon (arm64), with macOS 11.0 (Big Sur) as the declared deployment target. This release was built and tested on macOS 27.3.</dd>
           </div>
           <div>
-            <dt>Runtime</dt>
+            <dt>macOS runtime</dt>
             <dd>No Homebrew installation is required to run the app.</dd>
           </div>
           <div>
-            <dt>Build from source</dt>
+            <dt>Build from source on macOS</dt>
             <dd>Xcode or Command Line Tools, CMake 3.14 or newer, and network access while CMake fetches the pinned FreeType source.</dd>
           </div>
         </dl>
@@ -244,16 +258,16 @@ brew upgrade --cask milkycat</code></pre>
     <section class="section" id="beta" aria-labelledby="beta-heading">
       <div class="container narrow">
         <div class="section-head">
-          <h2 id="beta-heading">Beta status</h2>
+          <h2 id="beta-heading">Release status</h2>
         </div>
         <p>
-          First public beta released: <strong>v0.1.0-beta.1</strong>.
+          MilkyCat <strong>v0.1.0-beta.1</strong> is available for Apple Silicon Macs and Windows x64.
         </p>
         <ul class="plain-list">
           <li>Automated checks and manual QA tests have passed for the core editing, playback and rendering workflows.</li>
           <li>A few interaction paths, such as saving through the GUI and live window resizing with the mouse, are still being verified.</li>
-          <li>The app is ad-hoc signed and not notarized.</li>
-          <li>It is not distributed through the Mac App Store.</li>
+          <li>The macOS app is ad-hoc signed and not notarized. The Windows executable is unsigned.</li>
+          <li>The macOS app is not distributed through the Mac App Store.</li>
           <li>No auto-update mechanism is provided.</li>
         </ul>
         <p>
@@ -276,8 +290,8 @@ brew upgrade --cask milkycat</code></pre>
             <p>Yes. MilkyCat is free and open source under GPL-3.0-or-later.</p>
           </details>
           <details>
-            <summary>Is the app notarized?</summary>
-            <p>No. The first beta is ad-hoc signed and not notarized. macOS may show a confirmation dialog. Do not disable Gatekeeper; use the normal confirmation flow or the right-click <strong>Open</strong> option.</p>
+            <summary>Is the macOS app notarized?</summary>
+            <p>The macOS release is ad-hoc signed and not notarized. macOS may show a confirmation dialog. Do not disable Gatekeeper; use the normal confirmation flow or the right-click <strong>Open</strong> option.</p>
           </details>
           <details>
             <summary>Can I install it with Homebrew?</summary>
@@ -289,7 +303,7 @@ brew upgrade --cask milkycat</code></pre>
           </details>
           <details>
             <summary>Does it run on Intel Macs?</summary>
-            <p>No. This release is a native arm64 build for Apple Silicon only.</p>
+            <p>The macOS build requires Apple Silicon.</p>
           </details>
           <details>
             <summary>What is the minimum macOS version?</summary>
